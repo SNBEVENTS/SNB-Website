@@ -24,6 +24,9 @@ export default function ContactForm() {
     eventType: "",
     eventDate: "",
     message: "",
+    // Honeypot. Stays empty for real people; bots fill it in. See the field
+    // near the bottom of the form and the check in app/api/contact/route.ts.
+    website: "",
   });
 
   function handleChange(
@@ -78,7 +81,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6 relative">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-[11px] font-semibold text-parchment/70 tracking-[0.25em] uppercase mb-3">
@@ -172,6 +175,26 @@ export default function ContactForm() {
           rows={7}
           className={`${inputClass} resize-none`}
           placeholder="Tell us about your event brief — type of event, scale, timeline, and any specific goals or requirements..."
+        />
+      </div>
+
+      {/*
+        Honeypot. Deliberately not type="hidden" or display:none, which the
+        better bots know to skip. It is pushed off-screen instead, hidden from
+        screen readers with aria-hidden, taken out of the tab order, and told
+        not to autofill, so nobody using the form can reach or see it. Anything
+        that fills it in is not a person.
+      */}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={handleChange}
         />
       </div>
 

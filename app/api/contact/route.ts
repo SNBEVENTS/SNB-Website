@@ -13,12 +13,6 @@ function escapeHtml(value: string) {
 export async function POST(request: Request) {
   const { SMTP_USER, SMTP_PASS } = process.env;
 
-  if (!SMTP_USER || !SMTP_PASS) {
-    // Fail loudly rather than telling the visitor it worked.
-    console.error("Contact form: SMTP_USER or SMTP_PASS is not set.");
-    return Response.json({ error: "Email is not configured." }, { status: 500 });
-  }
-
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -33,6 +27,22 @@ export async function POST(request: Request) {
   const eventDate = String(body.eventDate ?? "").trim();
   const message = String(body.message ?? "").trim();
 
+  /*
+    Honeypot. The form carries a `website` field that is pushed off-screen and
+    taken out of the tab order, so a person never sees it and cannot fill it.
+    Bots fill every field they find.
+
+    This answers 200 rather than an error on purpose. A bot that gets a
+    rejection tries again with different values until something works; one that
+    is told it succeeded moves on. Nothing is sent and the submission is logged
+    so the volume stays visible.
+  */
+  const honeypot = String(body.website ?? "").trim();
+  if (honeypot) {
+    console.warn("Contact form: honeypot filled, dropping submission.");
+    return Response.json({ ok: true });
+  }
+
   if (!name || !company || !email || !eventType || !message) {
     return Response.json({ error: "Please fill in every required field." }, { status: 400 });
   }
@@ -40,6 +50,17 @@ export async function POST(request: Request) {
   // Keep a lid on what a single submission can carry.
   if (message.length > 5000 || name.length > 200 || company.length > 200) {
     return Response.json({ error: "That message is too long." }, { status: 400 });
+  }
+
+  /*
+    Config is checked last of the guards: the honeypot and the field checks are
+    free, so they run first, and a visitor who simply left a field blank gets
+    told that rather than a server error. A bot never reaches this line, so it
+    never learns whether the endpoint is configured.
+  */
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error("Contact form: SMTP_USER or SMTP_PASS is not set.");
+    return Response.json({ error: "Email is not configured." }, { status: 500 });
   }
 
   const transporter = nodemailer.createTransport({
