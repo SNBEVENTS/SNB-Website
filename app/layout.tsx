@@ -30,6 +30,15 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/apple-icon.png",
   },
+  /*
+    Google Search Console ownership verification. Next renders this as
+    <meta name="google-site-verification"> in the head of every page.
+    It is a public token, not a secret, and it has to stay: removing it
+    un-verifies the property and Search Console stops reporting.
+  */
+  verification: {
+    google: "kN8j214llhdHIJP3BGuZsmWQ81sCkcSUzqEMEf4-GeI",
+  },
   openGraph: {
     title: "SNB Events Agency | Corporate Events",
     description:
