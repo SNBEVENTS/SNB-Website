@@ -1,6 +1,12 @@
 import nodemailer from "nodemailer";
 
-const TO = process.env.CONTACT_TO ?? "info@strawsnberries.com";
+/*
+  Enquiries go to events@, not info@. The form sends from info@ via Gmail SMTP,
+  and Gmail files mail from an account to that same account under Sent without
+  putting it in the Inbox, so every enquiry was landing somewhere nobody looks.
+  Sender and recipient have to differ for it to arrive properly.
+*/
+const TO = process.env.CONTACT_TO ?? "events@strawsnberries.com";
 
 function escapeHtml(value: string) {
   return value
