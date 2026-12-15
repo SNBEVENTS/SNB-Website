@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${SITE}/services/leadership-retreats-barcelona`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     { url: `${SITE}/portfolio`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/about`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE}/contact`, changeFrequency: "yearly", priority: 0.7 },

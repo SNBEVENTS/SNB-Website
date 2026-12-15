@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const EVENT_TYPES = [
   "Corporate Offsite & Retreat",
+  "Leadership Retreat",
   "Brand Activation",
   "Team Building & Experience",
   "Corporate & Company Event",
