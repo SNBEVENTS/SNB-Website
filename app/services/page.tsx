@@ -39,10 +39,10 @@ const services = [
     ],
     image: "/villa-rosa.jpg",
     imagePosition: "object-[center_35%]",
-    deepLink: {
-      href: "/services/company-offsites-barcelona",
-      label: "Company Offsites in Barcelona",
-    },
+    deepLinks: [
+      { href: "/services/company-offsites-barcelona", label: "Company Offsites in Barcelona" },
+      { href: "/services/leadership-retreats-barcelona", label: "Leadership Retreats" },
+    ],
   },
   {
     n: "02",
@@ -187,14 +187,15 @@ export default function Services() {
                     >
                       See Our Portfolio →
                     </Link>
-                    {service.deepLink && (
+                    {service.deepLinks?.map((link) => (
                       <Link
-                        href={service.deepLink.href}
+                        key={link.href}
+                        href={link.href}
                         className="text-[11px] font-semibold text-gold tracking-[0.25em] uppercase border-b border-gold pb-1 hover:text-gold-light hover:border-gold-light transition-colors"
                       >
-                        {service.deepLink.label} →
+                        {link.label} →
                       </Link>
-                    )}
+                    ))}
                   </div>
                 </div>
               </div>

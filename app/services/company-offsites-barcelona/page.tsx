@@ -73,7 +73,7 @@ const places = [
 const faqs = [
   {
     q: "How many people can you handle?",
-    a: "We have run events for teams of twenty and for companies of several hundred. Group size changes which venues are realistic more than it changes how we work.",
+    a: "We have run events for teams of twenty and for companies of several hundred. Group size changes which venues are realistic more than it changes how we work. For a leadership group of eight to twenty, a leadership retreat is usually the better fit and we have a separate page on those.",
   },
   {
     q: "How long should an offsite be?",
@@ -219,6 +219,22 @@ export default function CompanyOffsitesBarcelona() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Leadership retreats cross-link */}
+      <section className="px-6 py-10 md:py-12">
+        <div className="max-w-7xl mx-auto border-t border-ink-border pt-8">
+          <p className="text-muted leading-relaxed">
+            Planning for a leadership group of eight to twenty rather than the wider team?{" "}
+            <Link
+              href="/services/leadership-retreats-barcelona"
+              className="text-parchment underline decoration-gold underline-offset-4 hover:text-gold transition-colors"
+            >
+              Our leadership retreats page
+            </Link>{" "}
+            covers that instead.
+          </p>
         </div>
       </section>
 
